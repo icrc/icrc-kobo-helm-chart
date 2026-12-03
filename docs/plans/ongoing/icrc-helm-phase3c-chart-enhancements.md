@@ -41,9 +41,10 @@ Depends on: kobo-sync-2026-12-01
   - `feature/public-media`: `8b7c667 feat(kpi): serve public media from the nginx sidecar`, `a4c9529 chore: release 8.2.0` (unsigned, unpushed); `kpi.nginx.publicMediaPath` renders `location /media/__public/ { alias <path>/; expires 1d; }`, as the kustomize `kobo-frontend` (`alias /srv/media/kpi/__public`); kpi links these files as `MEDIA_URL` (`/media/`) + `PUBLIC_MEDIA_PATH` (`__public/`)
   - Default render byte-identical to `kobo/main` for the required values, with every optional resource enabled, and with `protectedMediaPath` set
   - `tests/kpi_nginx_public_media_test.yaml`: 4 tests, the 2 feature tests fail on the old templates; `helm unittest .` 15 suites, 75 tests pass; `helm lint --strict` passes; serving a file is checked at the umbrella install
-- [ ] 4 upstream: one issue and one PR per enhancement against `kobotoolbox/kobo-helm-chart:main`
+- [x] 4 upstream: one issue and one PR per enhancement against `kobotoolbox/kobo-helm-chart:main`
   - Action: the agent drafts the texts; the user re-signs, pushes the branches, opens the issues and PRs with `scripts/open-upstream-pr.sh`
   - Definition: 3 PRs open
+  - Feature branches re-signed and pushed to `icrc` on 2026-12-03; opened with `scripts/open-upstream-pr.sh`: common-labels [issue 131](https://github.com/kobotoolbox/kobo-helm-chart/issues/131), [PR 132](https://github.com/kobotoolbox/kobo-helm-chart/pull/132); test-connection [issue 133](https://github.com/kobotoolbox/kobo-helm-chart/issues/133), [PR 134](https://github.com/kobotoolbox/kobo-helm-chart/pull/134); public-media [issue 135](https://github.com/kobotoolbox/kobo-helm-chart/issues/135), [PR 136](https://github.com/kobotoolbox/kobo-helm-chart/pull/136)
 - [ ] 5 release: `release/8.1.2-icrc` rebuilt with the three `--no-ff` merges, signed tag `8.1.2-icrc.1`
   - Action: rebuild per `ICRC.md`; the user creates and pushes the tag
   - Definition: `helm lint --strict` and `helm unittest .` pass; `git tag -v 8.1.2-icrc.1` verifies
@@ -51,7 +52,8 @@ Depends on: kobo-sync-2026-12-01
 ## Done when
 
 - [ ] Each enhancement has a `feature/<name>` branch from `kobo/main` with helm-unittest cases, a `Chart.yaml` bump and a `CHANGELOG.md` entry; its default render is byte-identical to `kobo/main`, except the test Pod target fixed by step 2.
-- [ ] The three upstream PRs are open.
+- [x] The three upstream PRs are open.
+  - PRs 132, 134, 136 on `kobotoolbox/kobo-helm-chart` (step 4)
 - [ ] `release/8.1.2-icrc` merges the three branches; `helm lint --strict` and `helm unittest .` pass on it.
 - [ ] The signed tag `8.1.2-icrc.1` is pushed to `icrc` and verifies.
 
