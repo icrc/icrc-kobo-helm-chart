@@ -79,9 +79,28 @@ helm lint --strict -f tests/values/required.yaml .
 ## Contributing an enhancement
 
 1. Create `feature/<name>` from `kobo/main`. Commit the fix with its tests (`tests/<suite>_test.yaml`, plus `tests/values/required.yaml` if missing), then a separate commit with the version bump and changelog entry.
-2. Push to `icrc`, open the issue and the PR against `kobotoolbox/kobo-helm-chart:main`: `scripts/open-upstream-pr.sh <name> <issue title> <PR title> <issue body file> <PR body file>` creates the issue, then the PR from `icrc:feature/<name>`, replacing `#ISSUE` in the PR body by the issue number. Apply review changes on the feature branch. To bring the PR up to date with `kobo/main`, rebase and force-push (see [Syncing with Kobo](#syncing-with-kobo)); never use the GitHub "Update branch" button, it merges `kobo/main` into the feature branch and the release branch then gets `kobo/main` commits past its Kobo tag.
+2. Push to `icrc`, open the issue and the PR against `kobotoolbox/kobo-helm-chart:main` with `scripts/open-upstream-pr.sh` (see [Scripts](#scripts)). Apply review changes on the feature branch. To bring the PR up to date with `kobo/main`, rebase and force-push (see [Syncing with Kobo](#syncing-with-kobo)); never use the GitHub "Update branch" button, it merges `kobo/main` into the feature branch and the release branch then gets `kobo/main` commits past its Kobo tag.
 3. Merge the branch into the current release branch (see [Applying features](#applying-features)). Merge it again after review changes. Tag a patch to ship it (see [Tagging a release](#tagging-a-release)).
 4. Merged upstream: delete the branch. Rejected: keep the branch, it is carried to every release branch.
+
+## Scripts
+
+Workstation scripts in `scripts/`, fork-only like this file (never part of a feature branch).
+
+### open-upstream-pr.sh
+
+Opens the upstream issue of an enhancement, then its PR, so the PR references the issue (step 2 of [Contributing an enhancement](#contributing-an-enhancement)).
+
+- Prerequisites: `feature/<name>` pushed to `icrc`; [`gh`](https://cli.github.com/) authenticated with an account authorized for the `icrc` organization (SAML SSO).
+- Usage: `scripts/open-upstream-pr.sh <name> <issue title> <PR title> <issue body file> <PR body file>`.
+- Body files: markdown. In the PR body, `#ISSUE` is replaced by the number of the new issue, typically on a first line `Fixes #ISSUE` so the merge closes the issue.
+- Result: an issue on `kobotoolbox/kobo-helm-chart`, then a PR from `icrc:feature/<name>` into `main`; prints both URLs. Exits 1 without opening anything on wrong arguments or an unreadable body file.
+- When an issue already exists, open the PR with `gh pr create` directly: the script always creates a new issue.
+
+```bash
+scripts/open-upstream-pr.sh common-labels "commonLabels for every resource and pod" \
+  "feat: commonLabels on every resource and pod" issue.md pr.md
+```
 
 ## Syncing with Kobo
 
