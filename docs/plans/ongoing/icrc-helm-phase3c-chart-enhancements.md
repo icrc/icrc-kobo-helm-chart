@@ -42,7 +42,7 @@ Depends on: kobo-sync-2026-12-01
   - Default render byte-identical to `kobo/main` for the required values, with every optional resource enabled, and with `protectedMediaPath` set
   - `tests/kpi_nginx_public_media_test.yaml`: 4 tests, the 2 feature tests fail on the old templates; `helm unittest .` 15 suites, 75 tests pass; `helm lint --strict` passes; serving a file is checked at the umbrella install
 - [ ] 4 upstream: one issue and one PR per enhancement against `kobotoolbox/kobo-helm-chart:main`
-  - Action: the agent drafts the texts; the user re-signs, pushes the branches, opens the issues and PRs
+  - Action: the agent drafts the texts; the user re-signs, pushes the branches, opens the issues and PRs with `scripts/open-upstream-pr.sh`
   - Definition: 3 PRs open
 - [ ] 5 release: `release/8.1.2-icrc` rebuilt with the three `--no-ff` merges, signed tag `8.1.2-icrc.1`
   - Action: rebuild per `ICRC.md`; the user creates and pushes the tag
