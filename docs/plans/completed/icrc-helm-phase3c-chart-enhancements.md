@@ -45,17 +45,24 @@ Depends on: kobo-sync-2026-12-01
   - Action: the agent drafts the texts; the user re-signs, pushes the branches, opens the issues and PRs with `scripts/open-upstream-pr.sh`
   - Definition: 3 PRs open
   - Feature branches re-signed and pushed to `icrc` on 2026-12-03; opened with `scripts/open-upstream-pr.sh`: common-labels [issue 131](https://github.com/kobotoolbox/kobo-helm-chart/issues/131), [PR 132](https://github.com/kobotoolbox/kobo-helm-chart/pull/132); test-connection [issue 133](https://github.com/kobotoolbox/kobo-helm-chart/issues/133), [PR 134](https://github.com/kobotoolbox/kobo-helm-chart/pull/134); public-media [issue 135](https://github.com/kobotoolbox/kobo-helm-chart/issues/135), [PR 136](https://github.com/kobotoolbox/kobo-helm-chart/pull/136)
-- [ ] 5 release: `release/8.1.2-icrc` rebuilt with the three `--no-ff` merges, signed tag `8.1.2-icrc.1`
+- [x] 5 release: `release/8.1.2-icrc` rebuilt with the three `--no-ff` merges, signed tag `8.1.2-icrc.1`
   - Action: rebuild per `ICRC.md`; the user creates and pushes the tag
   - Definition: `helm lint --strict` and `helm unittest .` pass; `git tag -v 8.1.2-icrc.1` verifies
+  - `release/8.1.2-icrc` rebuilt from `icrc-base` (`b151a71`) with the merges of `feature/common-labels`, `feature/test-connection`, `feature/public-media`; `CHANGELOG.md` conflicts resolved to one `8.2.0` entry listing the three changes; `kobo/main` equals tag `8.1.2`, so no Kobo commit past the release
+  - Against the previous `icrc/release/8.1.2-icrc` (`28f2356`): the three features and the `icrc-base` docs commit only; default and full renders differ only by the test Pod target (chart version and derived checksums aside)
+  - `helm unittest .` 17 suites, 84 tests pass; `helm lint --strict` passes
+  - Tag `8.1.2-icrc.1` on `ad60d35` (`chore: release 8.1.2-icrc.1`, `Chart.yaml` `version: 8.1.2-icrc.1`), pushed to `icrc` with the branch on 2026-12-03; tag and tagged commit verify ("Good" ED25519 signature); the three merge commits are unsigned (first push refused by the ruleset GH013, tag pushed by the user afterwards)
 
 ## Done when
 
-- [ ] Each enhancement has a `feature/<name>` branch from `kobo/main` with helm-unittest cases, a `Chart.yaml` bump and a `CHANGELOG.md` entry; its default render is byte-identical to `kobo/main`, except the test Pod target fixed by step 2.
+- [x] Each enhancement has a `feature/<name>` branch from `kobo/main` with helm-unittest cases, a `Chart.yaml` bump and a `CHANGELOG.md` entry; its default render is byte-identical to `kobo/main`, except the test Pod target fixed by step 2.
+  - Steps 1 to 3: `tests/common_labels_test.yaml`, `tests/test_connection_test.yaml`, `tests/kpi_nginx_public_media_test.yaml`; each branch `chore: release 8.2.0` with its `CHANGELOG.md` entry; render comparisons in each step
 - [x] The three upstream PRs are open.
   - PRs 132, 134, 136 on `kobotoolbox/kobo-helm-chart` (step 4)
-- [ ] `release/8.1.2-icrc` merges the three branches; `helm lint --strict` and `helm unittest .` pass on it.
-- [ ] The signed tag `8.1.2-icrc.1` is pushed to `icrc` and verifies.
+- [x] `release/8.1.2-icrc` merges the three branches; `helm lint --strict` and `helm unittest .` pass on it.
+  - Step 5: 84 tests pass, lint passes
+- [x] The signed tag `8.1.2-icrc.1` is pushed to `icrc` and verifies.
+  - Step 5: `git tag -v 8.1.2-icrc.1` reports a good signature
 
 ## Open decisions
 
