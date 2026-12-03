@@ -1,5 +1,6 @@
 # 8.2.0
 - `commonLabels`: labels added to the metadata of every resource and to every pod template, not to selectors. Empty by default.
+- `helm test`: the test Pod fetches `/service_health/minimal/` on the kpi Service; it targeted `<fullname>:<port>`, which no Service answers. `testConnection.image` (default `busybox`) sets its image.
 
 # 8.1.2
 - Updates the enketo content security policy to support offline mode
